@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Controle NF-e | Cadastro Unificado</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">CU</span>
+        <div>
+          <strong>Controle NF-e</strong>
+          <small>Módulo 2 • Cadastro Unificado</small>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <a href="#visao-geral">Visão geral</a>
+        <a href="#papel">Papel no processo</a>
+        <a href="#campos">Campos</a>
+        <a href="#regras">Regras</a>
+        <a href="#fluxos">Fluxos</a>
+        <a href="#boas-praticas">Boas práticas</a>
+      </nav>
+
+      <button class="menu-btn" id="menuBtn" aria-label="Abrir menu">☰</button>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#visao-geral">Visão geral</a>
+      <a href="#papel">Papel no processo</a>
+      <a href="#campos">Campos</a>
+      <a href="#regras">Regras</a>
+      <a href="#fluxos">Fluxos</a>
+      <a href="#boas-praticas">Boas práticas</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Portal modular • GitHub Pages ready</span>
+          <h1>Cadastro Unificado: a base que tira o fluxo da cegueira.</h1>
+          <p>
+            Este módulo documenta a <strong>Lista Cadastro Unificado</strong> no SharePoint:
+            função da base, campos críticos, regra de consulta, impacto nos fluxos e boas práticas
+            para manter a classificação das notas sem virar loteria corporativa.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#campos">Ver campos</a>
+            <a class="btn btn-secondary" href="#fluxos">Ver impacto nos fluxos</a>
+          </div>
+
+          <ul class="hero-points">
+            <li>Base central de classificação</li>
+            <li>Consulta por CNPJ</li>
+            <li>Usa cadastro ativo</li>
+            <li>Lógica de misto desativada</li>
+          </ul>
+        </div>
+
+        <div class="hero-card">
+          <div class="hero-card-header">
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+          </div>
+          <div class="hero-card-body">
+            <div class="mini-stat">
+              <small>Função principal</small>
+              <strong>Traduzir CNPJ em lógica operacional</strong>
+            </div>
+            <div class="mini-grid">
+              <article>
+                <small>Chave</small>
+                <strong>CNPJ</strong>
+              </article>
+              <article>
+                <small>Saída 1</small>
+                <strong>Tipo cadastro</strong>
+              </article>
+              <article>
+                <small>Saída 2</small>
+                <strong>Código</strong>
+              </article>
+              <article>
+                <small>Efeito</small>
+                <strong>Status e Tratativa</strong>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="visao-geral" class="section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-tag">01</span>
+          <div>
+            <h2>Visão geral</h2>
+            <p>O Cadastro Unificado é a base que transforma um CNPJ bruto em informação útil no controle de pendência.</p>
+          </div>
+        </div>
+
+        <div class="cards three">
+          <article class="card">
+            <h3>O que ele é</h3>
+            <p>
+              Uma lista central no SharePoint que consolida cadastros e permite identificar se o emitente da nota
+              é <strong>Cliente</strong>, <strong>Fornecedor</strong> ou <strong>Consumo</strong>.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Pra que serve</h3>
+            <p>
+              Preencher <strong>Tipo cadastro</strong> e <strong>Código</strong>, reduzir itens como
+              <strong>Sem cadastro</strong> e sustentar a lógica de Status Geral e Tratativa.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>O que acontece sem ele</h3>
+            <p>
+              A nota entra “crua”: Tipo cadastro vira <strong>Sem cadastro</strong>, Código fica em branco
+              e o processo perde inteligência. Resumindo: triste.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="papel" class="section alt">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-tag">02</span>
+          <div>
+            <h2>Papel no processo</h2>
+            <p>Clique nas etapas para entender onde essa lista entra na engrenagem do projeto.</p>
+          </div>
+        </div>
+
+        <div class="timeline">
+          <button class="timeline-item active" data-target="papel1">
+            <span>1</span>
+            <div>
+              <strong>Importação</strong>
+              <small>Consulta acontece antes da criação da pendência</small>
+            </div>
+          </button>
+
+          <button class="timeline-item" data-target="papel2">
+            <span>2</span>
+            <div>
+              <strong>Reprocessamento</strong>
+              <small>Usado para saneamento dos itens sem cadastro</small>
+            </div>
+          </button>
+
+          <button class="timeline-item" data-target="papel3">
+            <span>3</span>
+            <div>
+              <strong>Consumo</strong>
+              <small>Viabiliza classificação e cobrança por responsável</small>
+            </div>
+          </button>
+
+          <button class="timeline-item" data-target="papel4">
+            <span>4</span>
+            <div>
+              <strong>Atualização diária</strong>
+              <small>Esse fluxo não consulta a base</small>
+            </div>
+          </button>
+        </div>
+
+        <div class="detail-panel">
+          <article class="detail active" id="papel1">
+            <h3>1. Importação</h3>
+            <p>O Cadastro Unificado é consultado apenas quando a nota realmente precisa ser classificada antes do Create item.</p>
+            <ul>
+              <li>Não entra no pré-filtro</li>
+              <li>Não entra quando a nota já foi resolvida pela Entrada NF-e</li>
+              <li>Não entra quando a nota já existe no Controle</li>
+            </ul>
+          </article>
+
+          <article class="detail" id="papel2">
+            <h3>2. Reprocessamento sem cadastro</h3>
+            <p>Quando a base cadastral evolui, esse fluxo consulta de novo o Cadastro Unificado para tentar classificar itens antigos.</p>
+            <ul>
+              <li>Busca itens com Tipo cadastro = Sem cadastro</li>
+              <li>Consulta novamente por CNPJ</li>
+              <li>Atualiza Código, Tipo cadastro, Status Geral e Tratativa</li>
+            </ul>
+          </article>
+
+          <article class="detail" id="papel3">
+            <h3>3. Papel no Consumo</h3>
+            <p>Sem essa base, a nota não vira Consumo de forma confiável. E sem isso, o fluxo de cobrança já nasce torto.</p>
+            <ul>
+              <li>Classifica como Consumo</li>
+              <li>Permite Aguardando responsável</li>
+              <li>Sustenta o fluxo de e-mail posterior</li>
+            </ul>
+          </article>
+
+          <article class="detail" id="papel4">
+            <h3>4. Fluxos que não usam a base</h3>
+            <p>Nem tudo precisa consultar o Cadastro Unificado o tempo todo, graças a Deus.</p>
+            <ul>
+              <li>Atualização diária de prazo usa Dias em aberto</li>
+              <li>Fluxo de e-mail de Consumo parte de item já classificado</li>
+              <li>Isso evita consulta desnecessária e deixa o processo mais limpo</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="campos" class="section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-tag">03</span>
+          <div>
+            <h2>Campos da lista</h2>
+            <p>Os campos que realmente importam pra lógica do projeto.</p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Campo</th>
+                <th>Papel</th>
+                <th>Observação</th>
+                <th>Nome interno</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>CNPJ</td>
+                <td>Chave principal da consulta</td>
+                <td>Deve estar sem máscara e indexado</td>
+                <td>CNPJ</td>
+              </tr>
+              <tr>
+                <td>Código</td>
+                <td>Preenche a coluna Código na lista Controle</td>
+                <td>Usado no Create/Update</td>
+                <td>C_x00f3_digo</td>
+              </tr>
+              <tr>
+                <td>Descrição</td>
+                <td>Define o Tipo cadastro</td>
+                <td>Valores padronizados: Cliente, Fornecedor, Consumo</td>
+                <td>Descri_x00e7__x00e3_o</td>
+              </tr>
+              <tr>
+                <td>Misto</td>
+                <td>Indicava múltiplos tipos para o mesmo CNPJ</td>
+                <td>Lógica automática desativada</td>
+                <td>Misto</td>
+              </tr>
+              <tr>
+                <td>Situação cadastral</td>
+                <td>Filtra os ativos</td>
+                <td>Nome interno real precisa ser confirmado no ambiente</td>
+                <td>A confirmar</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="cards two margin-top">
+          <article class="card">
+            <h3>CNPJ</h3>
+            <p>
+              É a espinha dorsal da consulta. Se esse campo estiver sujo, o resto desanda junto.
+              O fluxo usa o CNPJ Emitente da nota para encontrar o cadastro correspondente.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Descrição</h3>
+            <p>
+              É daqui que sai o <strong>Tipo cadastro</strong>. Esse campo precisa ser consistente,
+              sem invenção criativa do tipo “Fornecedor ativo premium deluxe”.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="regras" class="section alt">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-tag">04</span>
+          <div>
+            <h2>Regras atuais</h2>
+            <p>O que foi decidido e não deve ser bagunçado sem motivo muito bom.</p>
+          </div>
+        </div>
+
+        <div class="cards two">
+          <article class="card accent">
+            <h3>Consulta correta</h3>
+            <ul class="clean-list">
+              <li>Buscar por CNPJ</li>
+              <li>Considerar apenas cadastro ativo</li>
+              <li>Preencher Tipo cadastro e Código quando encontrar</li>
+              <li>Gravar Sem cadastro quando não encontrar</li>
+            </ul>
+          </article>
+
+          <article class="card accent">
+            <h3>Misto</h3>
+            <ul class="clean-list">
+              <li>Campo continua existindo</li>
+              <li>Lógica automática foi removida</li>
+              <li>Casos raros ficam para ajuste manual</li>
+              <li>Menos ruído no fluxo principal</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>Sem cadastro</h3>
+            <p>
+              Não é um tipo de negócio. É só um estado provisório. A nota entra no controle mesmo assim,
+              para não travar o processo e permitir reprocessamento depois.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Código vazio</h3>
+            <p>
+              Quando não encontra cadastro, o Código deve ficar em branco de verdade, não como texto vazio.
+              No fluxo isso já foi tratado com lógica de <strong>null</strong>.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="fluxos" class="section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-tag">05</span>
+          <div>
+            <h2>Impacto por fluxo</h2>
+            <p>Como essa lista conversa com o resto do projeto.</p>
+          </div>
+        </div>
+
+        <div class="architecture three-flow">
+          <div class="arch-box">
+            <h3>FLOW - Importação NF-e Pendente</h3>
+            <p>Consulta a base para definir Tipo cadastro e Código antes de criar a pendência.</p>
+          </div>
+          <div class="arch-box">
+            <h3>BTN - Reprocessar Sem Cadastro</h3>
+            <p>Consulta novamente a base para atualizar itens que antes estavam sem classificação.</p>
+          </div>
+          <div class="arch-box">
+            <h3>FLOW - Disparo E-mail Consumo</h3>
+            <p>Não precisa consultar de novo. Parte do item já classificado como Consumo.</p>
+          </div>
+        </div>
+
+        <div class="cards three margin-top">
+          <article class="card">
+            <h3>Cliente</h3>
+            <p>Se a Descrição indicar Cliente, a nota segue a lógica de cliente. Ex.: Ajuste → Validar NFD / Manifestar NFD.</p>
+          </article>
+          <article class="card">
+            <h3>Fornecedor</h3>
+            <p>Se indicar Fornecedor, segue a lógica de fornecedor. Ex.: Ajuste ou Devolução → Validar NF-e / Manifestar NFO.</p>
+          </article>
+          <article class="card">
+            <h3>Consumo</h3>
+            <p>Se indicar Consumo, entra em Aguardando responsável / Definir responsável, salvo prioridade de Manifestar quando fora do prazo.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="boas-praticas" class="section alt">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-tag">06</span>
+          <div>
+            <h2>Boas práticas e alertas</h2>
+            <p>O básico bem feito que salva performance e sanidade.</p>
+          </div>
+        </div>
+
+        <div class="cards two">
+          <article class="card">
+            <h3>Faça</h3>
+            <ul class="clean-list">
+              <li>Padronize CNPJ só com números</li>
+              <li>Indexe CNPJ</li>
+              <li>Considere indexar Situação cadastral</li>
+              <li>Padronize os valores da Descrição</li>
+              <li>Use Filter Query na coluna real</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>Não faça</h3>
+            <ul class="clean-list">
+              <li>Não confie em view/visualização da lista</li>
+              <li>Não consulte cadastro sem critério</li>
+              <li>Não reative a lógica de misto no susto</li>
+              <li>Não aceite CNPJ sujo como se estivesse tudo lindo</li>
+              <li>Não deixe nomenclatura inconsistente</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="note-box">
+          <h3>Resumo brutalmente honesto</h3>
+          <p>
+            O Cadastro Unificado é uma das bases mais importantes do projeto porque conecta o dado bruto da nota
+            com a lógica funcional do controle. Sem essa lista bem cuidada, o resto do castelo começa a tremer.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-tag">07</span>
+          <div>
+            <h2>FAQ rápido</h2>
+            <p>As dúvidas que já dá pra prever de longe.</p>
+          </div>
+        </div>
+
+        <div class="faq">
+          <details open>
+            <summary>O fluxo ainda usa Misto automaticamente?</summary>
+            <p>Não. Essa lógica foi desativada porque estava gerando muito ruído operacional.</p>
+          </details>
+          <details>
+            <summary>O que acontece quando não encontra cadastro?</summary>
+            <p>Tipo cadastro fica como Sem cadastro e o Código fica em branco real, não como texto vazio.</p>
+          </details>
+          <details>
+            <summary>Qual fluxo usa essa lista com mais peso?</summary>
+            <p>Principalmente a Importação NF-e Pendente e o botão de Reprocessar Sem Cadastro.</p>
+          </details>
+          <details>
+            <summary>View da lista serve como filtro do fluxo?</summary>
+            <p>Não. O fluxo precisa da coluna real, com nome interno correto, via Filter Query.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Controle NF-e</strong>
+        <p>Módulo 2 • Cadastro Unificado</p>
+      </div>
+      <a href="#" class="back-top">Voltar ao topo ↑</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
